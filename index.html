@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JPHON Launcher: every JPHON app in one place</title>
+  <meta name="description" content="Download JPHON Launcher to install, update and open every JPHON Software application on Windows and macOS.">
+  <meta name="theme-color" content="#0d0e12">
+  <meta property="og:title" content="JPHON Launcher">
+  <meta property="og:description" content="Install, update and open every JPHON Software application from one place.">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/icon-256.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="JPHON Launcher home">
+        <img src="assets/icon-256.png" alt="" width="32" height="32">
+        <span>JPHON <b>Launcher</b></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#apps">Apps</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-small btn-primary" href="#download">Download</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">JPHON Software</p>
+          <h1>Every JPHON app,<br><span class="accent">one launcher.</span></h1>
+          <p class="lead">Install, update and open Flow Presenter, Dimension, Trigger, MediaSwift, MultiAngle Studio and more from one place on Windows and macOS.</p>
+          <div class="cta" id="download">
+            <a class="btn btn-primary btn-large" id="dl-primary" href="https://github.com/jijialbor/JPHONLauncher/releases/latest">
+              <span class="os-icon" data-os="windows" aria-hidden="true"></span>
+              <span><span id="dl-primary-label">Download for Windows</span><small id="dl-primary-meta">Windows 10 / 11 · 64-bit</small></span>
+            </a>
+            <a class="btn btn-ghost btn-large" id="dl-secondary" href="https://github.com/jijialbor/JPHONLauncher/releases/latest">
+              <span class="os-icon" data-os="macos" aria-hidden="true"></span>
+              <span><span id="dl-secondary-label">Download for macOS</span><small id="dl-secondary-meta">Apple silicon &amp; Intel</small></span>
+            </a>
+          </div>
+          <p class="release-note" id="release-note" role="status">Checking for the latest release…</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="window">
+            <div class="window-bar"><i></i><i></i><i></i><span>JPHON Launcher</span></div>
+            <div class="window-body" id="hero-preview"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apps -->
+    <section class="section" id="apps">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">The lineup</p>
+          <h2>Software for worship, stage and production</h2>
+          <p class="muted">Desktop apps install through the launcher. Android apps download from their own pages.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter apps">
+          <button class="chip is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="chip" role="tab" aria-selected="false" data-filter="desktop">Desktop</button>
+          <button class="chip" role="tab" aria-selected="false" data-filter="android">Android</button>
+        </div>
+        <div class="grid apps" id="app-grid" aria-live="polite">
+          <p class="muted">Loading apps…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Why use the launcher</p>
+          <h2>Less hunting for installers, more time on the show</h2>
+        </div>
+        <div class="grid features">
+          <article class="feature">
+            <div class="f-icon">⇣</div>
+            <h3>One-click installs</h3>
+            <p>Finds the right installer for your OS and processor, downloads it and runs it. Pause, resume and retry are built in.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon">✓</div>
+            <h3>Verified downloads</h3>
+            <p>Each file is checked against its SHA-256 checksum and code signature before anything is installed.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon">↻</div>
+            <h3>Updates you control</h3>
+            <p>See release notes and update one app or all of them. Nothing updates unless you turn automatic updates on.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon">⌂</div>
+            <h3>Finds what you already have</h3>
+            <p>Detects JPHON apps that are already installed, so you can open, repair or remove them from one list.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon">⧉</div>
+            <h3>Windows and macOS</h3>
+            <p>Windows 10 and 11 (64-bit) and macOS on Apple silicon or Intel. It only offers installs that exist for your machine.</p>
+          </article>
+          <article class="feature">
+            <div class="f-icon">☾</div>
+            <h3>Stays out of the way</h3>
+            <p>Runs from the system tray with dark and light themes, and can start with your computer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Getting started</p>
+          <h2>Three steps</h2>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="step-n">1</span>
+            <h3>Download the launcher</h3>
+            <p>Get the installer for your system above. On Windows it installs for your user account and doesn't need admin rights.</p>
+          </li>
+          <li>
+            <span class="step-n">2</span>
+            <h3>Pick your apps</h3>
+            <p>Browse the library, read what each app does and what it needs, then click <b>Install</b>.</p>
+          </li>
+          <li>
+            <span class="step-n">3</span>
+            <h3>Open and stay current</h3>
+            <p>Open any app from the launcher. When a new version comes out, you get a notification.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section alt" id="faq">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <details>
+          <summary>Is JPHON Launcher free?</summary>
+          <p>Yes. The launcher is free to download and use.</p>
+        </details>
+        <details>
+          <summary>Windows says "Windows protected your PC". What should I do?</summary>
+          <p>SmartScreen sometimes warns about new installers. Make sure you downloaded the file from this site or from the <a href="https://github.com/jijialbor/JPHONLauncher/releases">official releases page</a>, then choose <b>More info → Run anyway</b>.</p>
+        </details>
+        <details>
+          <summary>macOS says the app can't be opened.</summary>
+          <p>Open <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b> next to JPHON Launcher, or right-click the app and choose <b>Open</b>.</p>
+        </details>
+        <details>
+          <summary>Can the launcher install the Android apps?</summary>
+          <p>No. Harmonia and WaveIQ run on phones and tablets. The launcher and this site link to their official download pages, and you install them on the device.</p>
+        </details>
+        <details>
+          <summary>Do I need the launcher to use a JPHON app?</summary>
+          <p>No, each app works on its own. The launcher just makes installing and updating easier.</p>
+        </details>
+        <details>
+          <summary>An app says "No release published yet".</summary>
+          <p>That app doesn't have a downloadable build for your system yet. It shows up as installable once one is published.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section final">
+      <div class="wrap final-inner">
+        <img src="assets/icon-256.png" alt="" width="72" height="72">
+        <h2>Ready to set up your studio?</h2>
+        <p class="muted">Download JPHON Launcher and install your JPHON apps in a few minutes.</p>
+        <a class="btn btn-primary btn-large" href="#download">Get JPHON Launcher</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="brand">
+        <img src="assets/icon-256.png" alt="" width="28" height="28">
+        <span>JPHON <b>Launcher</b></span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/jijialbor/JPHONLauncher/releases">All releases</a>
+        <a href="catalog/catalog.json">Software catalog</a>
+        <a href="https://github.com/jijialbor/JPHONLauncher">GitHub</a>
+      </nav>
+      <p class="muted small">© <span id="year">2026</span> JPHON Software</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

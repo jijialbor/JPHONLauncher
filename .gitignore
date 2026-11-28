@@ -1,14 +1,10 @@
-.venv/
-venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-build/
-dist/
-*.spec.bak
-*.log
 .DS_Store
 Thumbs.db
-.vscode/*
-!.vscode/settings.json
-!.vscode/launch.json
+desktop.ini
+*.log
+# Installers belong in GitHub Releases, not in the repo
+*.exe
+*.dmg
+*.pkg
+*.msi
+*.apk
