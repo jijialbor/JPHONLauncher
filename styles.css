@@ -166,6 +166,7 @@ body { overflow-x: hidden; }
 .pill.info { color: var(--info); border-color: rgba(96, 165, 250, .3); background: rgba(96, 165, 250, .08); }
 .app-foot .btn { padding: 8px 14px; font-size: .86rem; }
 .req { font-size: .78rem; color: var(--muted); margin: 0 0 14px; }
+.dl-meta { font-size: .8rem; color: var(--muted); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
 
 /* Features */
 .features { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }

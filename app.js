@@ -52,11 +52,18 @@
   const fmtSize = (bytes) => (bytes ? `${(bytes / 1048576).toFixed(0)} MB` : "");
 
   const note = $("#release-note");
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
+  // This repo also hosts app installers (as pre-releases), so look for the newest regular
+  // release that actually contains a launcher installer instead of trusting /releases/latest.
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } })
     .then((r) => {
-      if (r.status === 404) throw Object.assign(new Error("none"), { none: true });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
+    })
+    .then((list) => {
+      const rel = (Array.isArray(list) ? list : []).find((x) => !x.draft && !x.prerelease &&
+        (x.assets || []).some((a) => ASSET_PATTERNS.windows.test(a.name) || ASSET_PATTERNS.macos.test(a.name)));
+      if (!rel) throw Object.assign(new Error("none"), { none: true });
+      return rel;
     })
     .then((rel) => {
       const assets = rel.assets || [];
@@ -110,14 +117,33 @@
       const url = (app.android && (app.android.store_url || app.android.download_page)) || null;
       if (url) out.push(el("a", { class: "btn btn-primary", href: url, target: "_blank", rel: "noopener", text: "Download APK" }));
     } else {
-      out.push(el("a", { class: "btn btn-primary", href: "#download", text: "Get in Launcher" }));
+      const win = directDownload(app, "windows");
+      if (win) {
+        // GitHub serves release files as attachments, so the click starts the download right away.
+        out.push(el("a", { class: "btn btn-primary", href: win.url, download: win.name,
+          title: `${win.name}${win.size ? ` (${fmtSize(win.size)})` : ""}`, text: "Download for Windows" }));
+        out.push(el("a", { class: "btn btn-ghost", href: "#download", text: "Get in Launcher" }));
+      } else {
+        out.push(el("a", { class: "btn btn-primary", href: "#download", text: "Get in Launcher" }));
+      }
     }
     if (app.website) out.push(el("a", { class: "btn btn-ghost", href: app.website, target: "_blank", rel: "noopener", text: "Website" }));
     return out;
   };
 
+  // Installer pinned in the catalog (uploaded to this repo's Releases): {url, name, size, version}.
+  const directDownload = (app, os) => {
+    const cfg = app.platforms && app.platforms[os];
+    if (!cfg || !cfg.enabled || !cfg.download_url) return null;
+    const name = cfg.asset_name || cfg.download_url.split("/").pop();
+    const m = name.match(/(\d+(?:\.\d+){1,3})(?=\D*$)/);
+    return { url: cfg.download_url, name, size: cfg.size || 0, version: m ? m[1] : "" };
+  };
+
   const card = (app) => {
     const req = app.system_requirements && (app.system_requirements.windows || app.system_requirements.android);
+    const win = app.platform === "desktop" ? directDownload(app, "windows") : null;
+    const meta = win ? [win.version && `Version ${win.version}`, win.size && fmtSize(win.size)].filter(Boolean).join(" · ") : "";
     return el("article", { class: "app", "data-platform": app.platform },
       el("div", { class: "app-head" },
         el("img", { src: `catalog/${app.icon}`, alt: "", width: 64, height: 64, loading: "lazy" }),
@@ -131,6 +157,7 @@
         ? el("ul", {}, app.features.slice(0, 4).map((f) => el("li", { text: f })))
         : null,
       req ? el("p", { class: "req", text: req }) : null,
+      meta ? el("p", { class: "dl-meta" }, el("span", { class: "pill ok", text: "Ready to download" }), " ", meta) : null,
       el("div", { class: "app-foot" },
         el("div", { class: "platforms" }, platformPills(app), statusPill(app)),
         el("div", { class: "actions" }, actions(app))

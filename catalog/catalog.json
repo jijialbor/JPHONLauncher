@@ -79,49 +79,52 @@
     },
     {
       "id": "dimension",
-      "name": "Dimension",
+      "name": "Subfields 3D",
       "publisher": "JPHON Software",
       "platform": "desktop",
-      "category": "JPHON Desktop Software",
+      "category": "Stage Design Software",
       "short_description": "3D stage and LED-wall designer that shows your live Resolume composition on virtual LED surfaces.",
-      "description": "JPHON Dimension (JPHON 3D Stage Simulator) lets you design your physical stage and LED-wall layout in 3D and see your actual Resolume composition displayed on the virtual LED surfaces. Resolume stays in charge of the picture; Dimension handles the physical side: stage, risers, stairs and LED surfaces.",
+      "description": "Subfields 3D (formerly JPHON Dimension) lets you design your physical stage and LED-wall layout in 3D and see your actual Resolume composition displayed on the virtual LED surfaces. Resolume stays in charge of the picture; Subfields 3D handles the physical side: stage, risers, stairs, LED walls, truss and cameras.",
       "features": [
         "Build stages, risers and stairs at real sizes",
-        "Place and size LED walls in 3D",
-        "Display the live Resolume composition on virtual LED surfaces"
+        "Add LED walls by panel count with resolution calculated for you",
+        "Display the live Resolume composition on virtual LED surfaces",
+        "Audience, camera and presentation views"
       ],
-      "icon": "icons/dimension.png",
+      "icon": "icons/subfields-3d.png",
       "screenshots": [],
       "featured": true,
       "status": "available",
       "release_channel": "stable",
-      "github": { "owner": "jijialbor", "repo": "Dimension", "repository_confirmed": false },
+      "github": { "owner": "jijialbor", "repo": "Subfields3D", "repository_confirmed": false },
       "platforms": {
         "windows": {
           "enabled": true,
           "architectures": ["x64"],
           "min_os_version": "10.0.17763",
           "package_type": "exe",
-          "asset_globs": ["*3D*Stage*Simulator*Setup*.exe", "*Dimension*Setup*.exe"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_globs": ["*Subfields*3D*Setup*.exe", "*3D*Stage*Simulator*Setup*.exe", "*Dimension*Setup*.exe"],
+          "asset_name": "Subfields-3D-Setup-1.4.0.exe",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/subfields3d-v1.4.0/Subfields-3D-Setup-1.4.0.exe",
+          "size": 45698800,
+          "sha256": "469be827ec4a7299c3e9611981898e1e18061f2e8764ad256e3b777f7f5667bd",
           "install": { "profile": "inno", "requires_admin": true },
-          "executable": "JPHON 3D Stage Simulator.exe",
+          "executable": "Subfields 3D.exe",
           "detection": {
             "inno_app_id": "{9C4E2A71-3B8D-4F06-A5E2-7D1C6B9F0E43}",
-            "display_names": ["JPHON 3D Stage Simulator", "JPHON Dimension"],
-            "known_paths": ["%ProgramFiles%\\JPHON 3D Stage Simulator"]
+            "display_names": ["Subfields 3D", "JPHON 3D Stage Simulator", "JPHON Dimension"],
+            "known_paths": ["%ProgramFiles%\\Subfields 3D", "%ProgramFiles%\\JPHON 3D Stage Simulator"]
           }
         },
         "macos": {
           "enabled": true,
           "architectures": ["arm64", "x64", "universal"],
           "package_type": "dmg",
-          "asset_globs": ["*Dimension*.dmg", "*3D*Stage*Simulator*.dmg", "*Dimension*.pkg"],
+          "asset_globs": ["*Subfields*3D*.dmg", "*Subfields*3D*.pkg", "*Dimension*.dmg", "*3D*Stage*Simulator*.dmg"],
           "asset_name": null,
           "sha256": null,
-          "install": { "profile": "dmg_app", "app_bundle": "JPHON Dimension.app" },
-          "detection": { "bundle_names": ["JPHON Dimension.app", "JPHON 3D Stage Simulator.app"], "bundle_ids": [] }
+          "install": { "profile": "dmg_app", "app_bundle": "Subfields 3D.app" },
+          "detection": { "bundle_names": ["Subfields 3D.app", "JPHON Dimension.app", "JPHON 3D Stage Simulator.app"], "bundle_ids": [] }
         }
       },
       "system_requirements": {
@@ -155,8 +158,10 @@
           "min_os_version": "10.0",
           "package_type": "exe",
           "asset_globs": ["*Trigger*Controller*Setup*.exe", "*Trigger*Setup*.exe"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_name": "JPHON-Trigger-Controller-Setup-1.2.0.exe",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/trigger-v1.2.0/JPHON-Trigger-Controller-Setup-1.2.0.exe",
+          "size": 25259005,
+          "sha256": "62ef79591230ce28fb9c3b1cf1ae55e3c770817a4e0ad7f7d633b31bc990c6a5",
           "install": { "profile": "inno", "requires_admin": true },
           "executable": "Trigger Controller.exe",
           "detection": {
@@ -259,8 +264,10 @@
           "min_os_version": "10.0.17763",
           "package_type": "exe",
           "asset_globs": ["MultiAngle*Studio*Setup*.exe"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_name": "MultiAngleStudio_Setup_1.2.1.exe",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/multianglestudio-v1.2.1/MultiAngleStudio_Setup_1.2.1.exe",
+          "size": 125481154,
+          "sha256": "1f656a30c5e9be99246f7dc37d4eea41608eca062ebefedebb69af9628ab1cf1",
           "install": { "profile": "inno", "requires_admin": true },
           "executable": "MultiAngle_Studio.exe",
           "detection": {
