@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "JPHON Launcher", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "console": "integratedTerminal" },
+    { "name": "JPHON Launcher: self-test", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/main.py", "args": ["--selftest"], "console": "integratedTerminal" },
+    { "name": "Tests", "type": "debugpy", "request": "launch", "module": "pytest", "args": ["-q", "tests"], "console": "integratedTerminal" }
+  ]
+}

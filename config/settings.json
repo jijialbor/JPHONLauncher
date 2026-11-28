@@ -1,0 +1,21 @@
+{
+  "_comment": "Default settings. The user's own settings are saved in the launcher data folder and override these.",
+  "theme": "dark",
+  "language": "en",
+  "start_with_windows": false,
+  "minimize_to_tray": true,
+  "download_directory": "",
+  "install_directory": "",
+  "max_simultaneous_downloads": 2,
+  "download_notifications": true,
+  "auto_check_updates": true,
+  "update_check_hours": 6,
+  "ask_before_updating": true,
+  "auto_install_updates": false,
+  "release_channel": "stable",
+  "create_desktop_shortcuts": true,
+  "register_macos_applications": true,
+  "silent_install": false,
+  "allow_unverified_packages": false,
+  "check_launcher_updates": true
+}

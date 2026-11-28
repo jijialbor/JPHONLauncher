@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "catalog_version": "2026.11.28",
+  "publisher": "JPHON Software",
+  "updated": "2026-11-28",
+  "launcher": {
+    "github": { "owner": "jijialbor", "repo": "JPHONLauncher", "repository_confirmed": true },
+    "platforms": {
+      "windows": {
+        "enabled": true,
+        "architectures": ["x64"],
+        "package_type": "exe",
+        "asset_globs": ["JPHON*Launcher*Setup*.exe"],
+        "install": { "profile": "inno" }
+      },
+      "macos": {
+        "enabled": true,
+        "architectures": ["arm64", "x64", "universal"],
+        "package_type": "dmg",
+        "asset_globs": ["JPHON*Launcher*.dmg"],
+        "install": { "profile": "dmg_app", "app_bundle": "JPHON Launcher.app" }
+      }
+    }
+  },
+  "applications": [
+    {
+      "id": "flow_presenter",
+      "name": "Flow Presenter",
+      "publisher": "JPHON Software",
+      "platform": "desktop",
+      "category": "Church Presentation Software",
+      "short_description": "Church lyrics and presentation software with audience, stage and NDI outputs.",
+      "description": "A lightweight church lyrics and presentation application: songs, lyrics, Bible verses, media backgrounds, announcements, timers, playlists and themes, sent live to an Audience display, a Stage display and NDI (full composite or alpha / transparent).",
+      "features": [
+        "Songs, lyrics and Bible verses",
+        "Media backgrounds, announcements and timers",
+        "Playlists and themes",
+        "Audience display and Stage display outputs",
+        "NDI output (full composite or alpha)"
+      ],
+      "icon": "icons/flow-presenter.png",
+      "screenshots": [],
+      "featured": true,
+      "status": "available",
+      "release_channel": "stable",
+      "website": "https://jijialbor.github.io/Flow-Presenter/",
+      "github": { "owner": "jijialbor", "repo": "Flow-Presenter", "repository_confirmed": true },
+      "platforms": {
+        "windows": {
+          "enabled": true,
+          "architectures": ["x64"],
+          "min_os_version": "10.0",
+          "package_type": "exe",
+          "asset_globs": ["*Flow*Presenter*Setup*.exe", "*FlowPresenter*Setup*.exe"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "inno", "requires_admin": true },
+          "executable": "Flow Presenter.exe",
+          "detection": {
+            "inno_app_id": "{6B0F2C4E-7A31-4E8B-9C2D-4F1A5E3B9D70}",
+            "display_names": ["JPHON Flow Presenter"],
+            "known_paths": ["%ProgramFiles%\\JPHON Flow Presenter"]
+          }
+        },
+        "macos": {
+          "enabled": true,
+          "architectures": ["arm64", "x64", "universal"],
+          "package_type": "dmg",
+          "asset_globs": ["*Flow*Presenter*.dmg", "*Flow*Presenter*.pkg"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "dmg_app", "app_bundle": "Flow Presenter.app" },
+          "detection": { "bundle_names": ["Flow Presenter.app", "JPHON Flow Presenter.app"], "bundle_ids": [] }
+        }
+      },
+      "system_requirements": {
+        "windows": "Windows 10 or Windows 11, 64-bit (x64)."
+      }
+    },
+    {
+      "id": "dimension",
+      "name": "Dimension",
+      "publisher": "JPHON Software",
+      "platform": "desktop",
+      "category": "JPHON Desktop Software",
+      "short_description": "3D stage and LED-wall designer that shows your live Resolume composition on virtual LED surfaces.",
+      "description": "JPHON Dimension (JPHON 3D Stage Simulator) lets you design your physical stage and LED-wall layout in 3D and see your actual Resolume composition displayed on the virtual LED surfaces. Resolume stays in charge of the picture; Dimension handles the physical side: stage, risers, stairs and LED surfaces.",
+      "features": [
+        "Build stages, risers and stairs at real sizes",
+        "Place and size LED walls in 3D",
+        "Display the live Resolume composition on virtual LED surfaces"
+      ],
+      "icon": "icons/dimension.png",
+      "screenshots": [],
+      "featured": true,
+      "status": "available",
+      "release_channel": "stable",
+      "github": { "owner": "jijialbor", "repo": "Dimension", "repository_confirmed": false },
+      "platforms": {
+        "windows": {
+          "enabled": true,
+          "architectures": ["x64"],
+          "min_os_version": "10.0.17763",
+          "package_type": "exe",
+          "asset_globs": ["*3D*Stage*Simulator*Setup*.exe", "*Dimension*Setup*.exe"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "inno", "requires_admin": true },
+          "executable": "JPHON 3D Stage Simulator.exe",
+          "detection": {
+            "inno_app_id": "{9C4E2A71-3B8D-4F06-A5E2-7D1C6B9F0E43}",
+            "display_names": ["JPHON 3D Stage Simulator", "JPHON Dimension"],
+            "known_paths": ["%ProgramFiles%\\JPHON 3D Stage Simulator"]
+          }
+        },
+        "macos": {
+          "enabled": true,
+          "architectures": ["arm64", "x64", "universal"],
+          "package_type": "dmg",
+          "asset_globs": ["*Dimension*.dmg", "*3D*Stage*Simulator*.dmg", "*Dimension*.pkg"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "dmg_app", "app_bundle": "JPHON Dimension.app" },
+          "detection": { "bundle_names": ["JPHON Dimension.app", "JPHON 3D Stage Simulator.app"], "bundle_ids": [] }
+        }
+      },
+      "system_requirements": {
+        "windows": "Windows 10 (version 1809 or later) or Windows 11, 64-bit (x64)."
+      }
+    },
+    {
+      "id": "trigger",
+      "name": "Trigger",
+      "publisher": "JPHON Software",
+      "platform": "desktop",
+      "category": "Production and Control Software",
+      "short_description": "MIDI trigger controller and timeline player for Resolume Arena.",
+      "description": "JPHON Trigger Controller is a MIDI controller for Resolume Arena. It reads your clips, thumbnails and tempo through the Resolume Webserver & REST API and triggers them from MIDI mappings and timelines.",
+      "features": [
+        "MIDI control of Resolume Arena",
+        "Reads clips, thumbnails and tempo through the Resolume REST API",
+        "Configurable MIDI mappings",
+        "Timelines"
+      ],
+      "icon": "icons/trigger.png",
+      "screenshots": [],
+      "featured": false,
+      "status": "available",
+      "release_channel": "stable",
+      "github": { "owner": "jijialbor", "repo": "Trigger", "repository_confirmed": false },
+      "platforms": {
+        "windows": {
+          "enabled": true,
+          "architectures": ["x64"],
+          "min_os_version": "10.0",
+          "package_type": "exe",
+          "asset_globs": ["*Trigger*Controller*Setup*.exe", "*Trigger*Setup*.exe"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "inno", "requires_admin": true },
+          "executable": "Trigger Controller.exe",
+          "detection": {
+            "inno_app_id": "{3E9A7C21-5B4D-4F86-A1C3-8D2E6F0B7A94}",
+            "display_names": ["JPHON Trigger Controller"],
+            "known_paths": ["%ProgramFiles%\\JPHON Trigger Controller"]
+          }
+        },
+        "macos": {
+          "enabled": true,
+          "architectures": ["arm64", "x64", "universal"],
+          "package_type": "dmg",
+          "asset_globs": ["*Trigger*.dmg", "*Trigger*.pkg"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "dmg_app", "app_bundle": "JPHON Trigger Controller.app" },
+          "detection": { "bundle_names": ["JPHON Trigger Controller.app", "Trigger Controller.app"], "bundle_ids": [] }
+        }
+      },
+      "system_requirements": {
+        "windows": "Windows 10 or Windows 11, 64-bit (x64). Resolume Arena with the Webserver & REST API enabled."
+      }
+    },
+    {
+      "id": "mediaswift",
+      "name": "MediaSwift",
+      "publisher": "JPHON Software",
+      "platform": "desktop",
+      "category": "Media Software",
+      "short_description": "Verified, high-speed downloader for videos you own or are authorized to download.",
+      "description": "JPHON MediaSwift is a desktop app for downloading YouTube videos and Shorts, and Facebook videos and Reels, that you own or are authorized to download. It uses a high-speed, verified download engine with FFmpeg support for merging and converting.",
+      "features": [
+        "YouTube videos and Shorts",
+        "Facebook videos and Reels",
+        "Verified download engine",
+        "FFmpeg merging and conversion"
+      ],
+      "icon": "icons/mediaswift.png",
+      "screenshots": [],
+      "featured": false,
+      "status": "available",
+      "release_channel": "stable",
+      "github": { "owner": "jijialbor", "repo": "MediaSwift", "repository_confirmed": false },
+      "platforms": {
+        "windows": {
+          "enabled": true,
+          "architectures": ["x64"],
+          "min_os_version": "10.0.17763",
+          "package_type": "exe",
+          "asset_globs": ["MediaSwift*Setup*.exe"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "inno", "requires_admin": false },
+          "executable": "MediaSwift.exe",
+          "detection": {
+            "inno_app_id": "{05072FA2-AE96-470A-8A13-547703ED81BC}",
+            "display_names": ["JPHON MediaSwift"],
+            "known_paths": ["%ProgramFiles%\\JPHON MediaSwift", "%LOCALAPPDATA%\\Programs\\JPHON MediaSwift"]
+          }
+        },
+        "macos": {
+          "enabled": true,
+          "architectures": ["arm64", "x64", "universal"],
+          "package_type": "dmg",
+          "asset_globs": ["MediaSwift*.dmg", "MediaSwift*.pkg"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "dmg_app", "app_bundle": "MediaSwift.app" },
+          "detection": { "bundle_names": ["MediaSwift.app", "JPHON MediaSwift.app"], "bundle_ids": [] }
+        }
+      },
+      "system_requirements": {
+        "windows": "Windows 10 (version 1809 or later) or Windows 11, 64-bit (x64)."
+      }
+    },
+    {
+      "id": "multiangle_studio",
+      "name": "MultiAngle Studio",
+      "publisher": "JPHON Software",
+      "platform": "desktop",
+      "category": "Multi-Camera Production Software",
+      "short_description": "PTZ camera control, AI auto-tracking and multi-brand switcher integration.",
+      "description": "MultiAngle Studio is professional PTZ camera control, AI auto-tracking and multi-brand switcher integration, part of the JPHON Production Suite. It includes two independent AI tracking channels with face or whole-person detection and a digital PTZ mode for webcams and capture cards.",
+      "features": [
+        "AI auto-tracking on two independent channels",
+        "Face or whole-person detection with dead zone and smoothing",
+        "Digital PTZ for webcams and capture cards",
+        "Preview / Program dashboard with presets"
+      ],
+      "icon": "icons/multiangle-studio.png",
+      "screenshots": [],
+      "featured": true,
+      "status": "available",
+      "release_channel": "stable",
+      "github": { "owner": "jijialbor", "repo": "MultiAngleStudio", "repository_confirmed": false },
+      "platforms": {
+        "windows": {
+          "enabled": true,
+          "architectures": ["x64"],
+          "min_os_version": "10.0.17763",
+          "package_type": "exe",
+          "asset_globs": ["MultiAngle*Studio*Setup*.exe"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "inno", "requires_admin": true },
+          "executable": "MultiAngle_Studio.exe",
+          "detection": {
+            "inno_app_id": "{9292E126-31BC-4974-8B90-5C15E95E33ED}",
+            "display_names": ["MultiAngle Studio"],
+            "known_paths": ["%ProgramFiles%\\JPHON\\MultiAngle Studio"]
+          }
+        },
+        "macos": {
+          "enabled": true,
+          "architectures": ["arm64", "x64", "universal"],
+          "package_type": "dmg",
+          "asset_globs": ["MultiAngle*Studio*.dmg", "MultiAngle*Studio*.pkg"],
+          "asset_name": null,
+          "sha256": null,
+          "install": { "profile": "dmg_app", "app_bundle": "MultiAngle Studio.app" },
+          "detection": { "bundle_names": ["MultiAngle Studio.app"], "bundle_ids": [] }
+        }
+      },
+      "system_requirements": {
+        "windows": "Windows 10 (version 1809 or later) or Windows 11, 64-bit (x64). A webcam or capture card for AI tracking."
+      }
+    },
+    {
+      "id": "harmonia",
+      "name": "Harmonia",
+      "publisher": "JPHON Software",
+      "platform": "android",
+      "category": "JPHON Android Application",
+      "short_description": "Free number chart app for worship teams.",
+      "description": "Harmonia is the free number chart app for worship teams by JPHON. It is an Android application: install it on your phone or tablet from the official download page.",
+      "features": [
+        "Number charts for worship teams",
+        "Free to use"
+      ],
+      "icon": "icons/harmonia.png",
+      "screenshots": [],
+      "featured": true,
+      "status": "available",
+      "release_channel": "stable",
+      "installation_supported": false,
+      "website": "https://jijialbor.github.io/Harmonia/",
+      "github": { "owner": "jijialbor", "repo": "Harmonia", "repository_confirmed": true },
+      "android": {
+        "package_name": "com.jphon.harmonia",
+        "asset_globs": ["*.apk"],
+        "download_page": "https://github.com/jijialbor/Harmonia/releases/latest",
+        "store_url": null
+      },
+      "system_requirements": {
+        "android": "An Android phone or tablet. Installing an APK requires allowing installs from this source on the device."
+      }
+    },
+    {
+      "id": "waveiq",
+      "name": "WaveIQ",
+      "publisher": "JPHON Software",
+      "platform": "android",
+      "category": "JPHON Android Application",
+      "short_description": "Android music workstation: MIDI keyboard, SoundFonts, sequencing, recording and mixing.",
+      "description": "WaveIQ by JPHON is an Android music workstation: live MIDI keyboard performance, factory instruments, imported SF2/SF3 SoundFonts, external MIDI hardware, MIDI sequencing with a piano roll, multitrack audio recording, a mixer with real DSP effects, and WAV / M4A / MIDI export.",
+      "features": [
+        "Live MIDI keyboard performance and factory instruments",
+        "SF2 / SF3 SoundFont import and external MIDI hardware",
+        "MIDI sequencing with a piano roll",
+        "Multitrack audio recording and a mixer with DSP effects",
+        "WAV, M4A and MIDI export"
+      ],
+      "icon": "icons/waveiq.png",
+      "screenshots": [],
+      "featured": false,
+      "status": "coming_soon",
+      "release_channel": "stable",
+      "installation_supported": false,
+      "github": null,
+      "android": {
+        "package_name": null,
+        "asset_globs": ["*.apk"],
+        "download_page": null,
+        "store_url": null
+      },
+      "system_requirements": {
+        "android": "Android 8.0 (API 26) or later."
+      }
+    }
+  ]
+}
