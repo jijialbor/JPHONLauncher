@@ -8,7 +8,7 @@ Drop app installers here to publish them. They are **not** committed (GitHub rej
 The release link, file size and SHA-256 are then written into `catalog/catalog.json`
 (`asset_name`, `download_url`, `size`, `sha256` under the app's `windows` platform). That makes:
 
-- the website show a **Download for Windows** button that starts the download immediately, and
+- the website list the app (with its version) under **Get in Launcher**; the site itself never links to installers, and
 - JPHON Launcher offer the app as installable and verify the file before running it.
 
 Currently published:

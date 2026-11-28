@@ -46,6 +46,14 @@
     $(`#dl-${slot}-label`).textContent = OS_META[os].label;
     $(`#dl-${slot}-meta`).textContent = extra ? `${OS_META[os].meta} · ${extra}` : OS_META[os].meta;
   };
+  // No launcher build for this OS yet: a disabled "coming soon" button instead of the releases page.
+  const comingSoon = (slot, os) => {
+    const btn = $(`#dl-${slot}`);
+    btn.removeAttribute("href");
+    btn.setAttribute("aria-disabled", "true");
+    btn.classList.add("is-disabled");
+    $(`#dl-${slot}-meta`).textContent = "Coming soon";
+  };
   setButton("primary", primaryOS, RELEASES_PAGE);
   setButton("secondary", secondaryOS, RELEASES_PAGE);
 
@@ -75,6 +83,7 @@
       for (const [slot, os] of [["primary", primaryOS], ["secondary", secondaryOS]]) {
         const a = found[os];
         if (a) setButton(slot, os, a.browser_download_url, fmtSize(a.size));
+        else comingSoon(slot, os);
       }
       const version = (rel.tag_name || "").replace(/^v/i, "");
       note.replaceChildren(
@@ -110,49 +119,32 @@
     return null;
   };
 
+  // Apps are only distributed through JPHON Launcher: the site never links to installers directly.
   const actions = (app) => {
     const out = [];
     if (app.status === "coming_soon") return out;
-    if (app.platform === "android") {
-      const url = (app.android && (app.android.store_url || app.android.download_page)) || null;
-      if (url) out.push(el("a", { class: "btn btn-primary", href: url, target: "_blank", rel: "noopener", text: "Download APK" }));
-    } else {
-      const win = directDownload(app, "windows");
-      const mac = directDownload(app, "macos");
-      if (win || mac) {
-        // GitHub serves release files as attachments, so the click starts the download right away.
-        const dl = (d, text) => el("a", { class: "btn btn-primary", href: d.url, download: d.name,
-          title: `${d.name}${d.size ? ` (${fmtSize(d.size)})` : ""}`, text });
-        if (win) out.push(dl(win, "Download for Windows"));
-        if (mac) out.push(dl(mac, /arm64|apple.?silicon/i.test(mac.name) ? "Mac (Apple silicon)" : "Download for Mac"));
-        out.push(el("a", { class: "btn btn-ghost", href: "#download", text: "Get in Launcher" }));
-      } else {
-        out.push(el("a", { class: "btn btn-primary", href: "#download", text: "Get in Launcher" }));
-      }
-    }
+    out.push(el("a", { class: "btn btn-primary", href: "#download", text: "Get in Launcher" }));
     if (app.website) out.push(el("a", { class: "btn btn-ghost", href: app.website, target: "_blank", rel: "noopener", text: "Website" }));
     return out;
   };
 
-  // Installer pinned in the catalog (uploaded to this repo's Releases): {url, name, size, version}.
-  const directDownload = (app, os) => {
-    const cfg = app.platforms && app.platforms[os];
-    if (!cfg || !cfg.enabled || !cfg.download_url) return null;
-    const name = cfg.asset_name || cfg.download_url.split("/").pop();
-    const m = name.match(/(\d+(?:\.\d+){1,3})(?=\D*$)/);
-    return { url: cfg.download_url, name, size: cfg.size || 0, version: m ? m[1] : "" };
+  // Version of the build the launcher offers (from the installer name pinned in the catalog).
+  const versionOf = (app) => {
+    const urls = app.platform === "android"
+      ? [app.android && app.android.download_page]
+      : ["windows", "macos"].map((os) => app.platforms && app.platforms[os] && app.platforms[os].enabled &&
+          (app.platforms[os].asset_name || app.platforms[os].download_url));
+    for (const u of urls) {
+      const m = String(u || "").split("/").pop().match(/(\d+(?:\.\d+){1,3})(?=\D*$)/);
+      if (m) return m[1];
+    }
+    return "";
   };
 
   const card = (app) => {
     const req = app.system_requirements && (app.system_requirements.windows || app.system_requirements.android);
-    let win = app.platform === "desktop" ? (directDownload(app, "windows") || directDownload(app, "macos")) : null;
-    if (app.platform === "android" && app.status !== "coming_soon" && app.android &&
-        /\.apk$/i.test(app.android.download_page || "")) {
-      const name = app.android.download_page.split("/").pop();
-      const m = name.match(/(\d+(?:\.\d+){1,3})(?=\D*$)/);
-      win = { version: m ? m[1] : "", size: 0, name };
-    }
-    const meta = win ? ([win.version && `Version ${win.version}`, win.size && fmtSize(win.size)].filter(Boolean).join(" · ") || "Direct APK download") : "";
+    const available = app.status !== "coming_soon";
+    const version = available ? versionOf(app) : "";
     return el("article", { class: "app", "data-platform": app.platform },
       el("div", { class: "app-head" },
         el("img", { src: `catalog/${app.icon}`, alt: "", width: 64, height: 64, loading: "lazy" }),
@@ -166,7 +158,8 @@
         ? el("ul", {}, app.features.slice(0, 4).map((f) => el("li", { text: f })))
         : null,
       req ? el("p", { class: "req", text: req }) : null,
-      meta ? el("p", { class: "dl-meta" }, el("span", { class: "pill ok", text: "Ready to download" }), " ", meta) : null,
+      available ? el("p", { class: "dl-meta" }, el("span", { class: "pill ok", text: "Available in JPHON Launcher" }),
+        version ? ` Version ${version}` : "") : null,
       el("div", { class: "app-foot" },
         el("div", { class: "platforms" }, platformPills(app), statusPill(app)),
         el("div", { class: "actions" }, actions(app))

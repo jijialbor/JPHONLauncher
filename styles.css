@@ -75,6 +75,7 @@ p { margin: 0 0 1em; }
 .btn-primary:hover { background: var(--accent-hover); color: var(--accent-text); }
 .btn-ghost { background: var(--chip); color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+.btn.is-disabled { opacity: .55; cursor: default; pointer-events: none; transform: none; }
 .os-icon { width: 22px; height: 22px; flex: none; background: currentColor; }
 .os-icon[data-os="windows"] {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z'/%3E%3C/svg%3E") center/contain no-repeat;
