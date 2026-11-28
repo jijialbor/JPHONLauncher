@@ -52,8 +52,10 @@
           "min_os_version": "10.0",
           "package_type": "exe",
           "asset_globs": ["*Flow*Presenter*Setup*.exe", "*FlowPresenter*Setup*.exe"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_name": "JPHON-Flow-Presenter-Setup-1.2.1.exe",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/flowpresenter-v1.2.1/JPHON-Flow-Presenter-Setup-1.2.1.exe",
+          "size": 77653537,
+          "sha256": "285dc6506bb2df811a1e4015762853ed91c1bd6ac94943c04f018de10814e741",
           "install": { "profile": "inno", "requires_admin": true },
           "executable": "Flow Presenter.exe",
           "detection": {
@@ -67,8 +69,10 @@
           "architectures": ["arm64", "x64", "universal"],
           "package_type": "dmg",
           "asset_globs": ["*Flow*Presenter*.dmg", "*Flow*Presenter*.pkg"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_name": "JPHON-Flow-Presenter-1.2.1-arm64.dmg",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/flowpresenter-v1.2.1/JPHON-Flow-Presenter-1.2.1-arm64.dmg",
+          "size": 78358018,
+          "sha256": "6f6fe31ae26e0d038c5238427302512097a3b95fd5d98c3b44783143f176d445",
           "install": { "profile": "dmg_app", "app_bundle": "Flow Presenter.app" },
           "detection": { "bundle_names": ["Flow Presenter.app", "JPHON Flow Presenter.app"], "bundle_ids": [] }
         }
@@ -212,8 +216,10 @@
           "min_os_version": "10.0.17763",
           "package_type": "exe",
           "asset_globs": ["MediaSwift*Setup*.exe"],
-          "asset_name": null,
-          "sha256": null,
+          "asset_name": "MediaSwift_Setup_1.0.0.exe",
+          "download_url": "https://github.com/jijialbor/JPHONLauncher/releases/download/mediaswift-v1.0.0/MediaSwift_Setup_1.0.0.exe",
+          "size": 147800364,
+          "sha256": "dfe2e46576063d23b0523e0d5fd95bb6257b30fa4527d58255e788a3e0c6df85",
           "install": { "profile": "inno", "requires_admin": false },
           "executable": "MediaSwift.exe",
           "detection": {
@@ -314,7 +320,7 @@
       "android": {
         "package_name": "com.jphon.harmonia",
         "asset_globs": ["*.apk"],
-        "download_page": "https://github.com/jijialbor/Harmonia/releases/latest",
+        "download_page": "https://github.com/jijialbor/Harmonia/releases/latest/download/Harmonia.apk",
         "store_url": null
       },
       "system_requirements": {
@@ -339,18 +345,49 @@
       "icon": "icons/waveiq.png",
       "screenshots": [],
       "featured": false,
-      "status": "coming_soon",
+      "status": "available",
       "release_channel": "stable",
       "installation_supported": false,
       "github": null,
       "android": {
-        "package_name": null,
-        "asset_globs": ["*.apk"],
-        "download_page": null,
+        "package_name": "com.jphon.waveiq",
+        "asset_globs": ["WaveIQ*.apk"],
+        "download_page": "https://github.com/jijialbor/JPHONLauncher/releases/download/waveiq-v1.4.0/WaveIQ-1.4.0.apk",
         "store_url": null
       },
       "system_requirements": {
         "android": "Android 8.0 (API 26) or later."
+      }
+    },
+    {
+      "id": "stage_receiver",
+      "name": "Stage Receiver",
+      "publisher": "JPHON Software",
+      "platform": "android",
+      "category": "JPHON Android TV Application",
+      "short_description": "Turns an Android TV or Google TV into a wireless stage monitor for Flow Presenter.",
+      "description": "JPHON Stage Receiver turns any Android TV or Google TV into a wireless stage monitor for JPHON Flow Presenter: lyrics, timer, stage messages, pictures and video, exactly as Flow Presenter renders them. Flow Presenter streams over your local network; the TV app connects, decodes and shows it.",
+      "features": [
+        "Wireless stage display for Flow Presenter",
+        "Low delay: 0.2 to 0.5 s on a normal network",
+        "Wi-Fi (2.4 or 5 GHz) or Ethernet",
+        "Free: no ads, no analytics, no internet needed"
+      ],
+      "icon": "icons/stage-receiver.png",
+      "screenshots": [],
+      "featured": false,
+      "status": "available",
+      "release_channel": "stable",
+      "installation_supported": false,
+      "github": null,
+      "android": {
+        "package_name": "com.jphon.stagereceiver",
+        "asset_globs": ["*Stage*Receiver*.apk"],
+        "download_page": "https://github.com/jijialbor/JPHONLauncher/releases/download/stagereceiver-v1.0.0/JPHON-Stage-Receiver-1.0.0.apk",
+        "store_url": null
+      },
+      "system_requirements": {
+        "android": "Android TV or Google TV with Android 6.0 (API 23) or later, on the same network as Flow Presenter."
       }
     }
   ]

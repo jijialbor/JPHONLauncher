@@ -118,10 +118,13 @@
       if (url) out.push(el("a", { class: "btn btn-primary", href: url, target: "_blank", rel: "noopener", text: "Download APK" }));
     } else {
       const win = directDownload(app, "windows");
-      if (win) {
+      const mac = directDownload(app, "macos");
+      if (win || mac) {
         // GitHub serves release files as attachments, so the click starts the download right away.
-        out.push(el("a", { class: "btn btn-primary", href: win.url, download: win.name,
-          title: `${win.name}${win.size ? ` (${fmtSize(win.size)})` : ""}`, text: "Download for Windows" }));
+        const dl = (d, text) => el("a", { class: "btn btn-primary", href: d.url, download: d.name,
+          title: `${d.name}${d.size ? ` (${fmtSize(d.size)})` : ""}`, text });
+        if (win) out.push(dl(win, "Download for Windows"));
+        if (mac) out.push(dl(mac, /arm64|apple.?silicon/i.test(mac.name) ? "Mac (Apple silicon)" : "Download for Mac"));
         out.push(el("a", { class: "btn btn-ghost", href: "#download", text: "Get in Launcher" }));
       } else {
         out.push(el("a", { class: "btn btn-primary", href: "#download", text: "Get in Launcher" }));
@@ -142,8 +145,14 @@
 
   const card = (app) => {
     const req = app.system_requirements && (app.system_requirements.windows || app.system_requirements.android);
-    const win = app.platform === "desktop" ? directDownload(app, "windows") : null;
-    const meta = win ? [win.version && `Version ${win.version}`, win.size && fmtSize(win.size)].filter(Boolean).join(" · ") : "";
+    let win = app.platform === "desktop" ? (directDownload(app, "windows") || directDownload(app, "macos")) : null;
+    if (app.platform === "android" && app.status !== "coming_soon" && app.android &&
+        /\.apk$/i.test(app.android.download_page || "")) {
+      const name = app.android.download_page.split("/").pop();
+      const m = name.match(/(\d+(?:\.\d+){1,3})(?=\D*$)/);
+      win = { version: m ? m[1] : "", size: 0, name };
+    }
+    const meta = win ? ([win.version && `Version ${win.version}`, win.size && fmtSize(win.size)].filter(Boolean).join(" · ") || "Direct APK download") : "";
     return el("article", { class: "app", "data-platform": app.platform },
       el("div", { class: "app-head" },
         el("img", { src: `catalog/${app.icon}`, alt: "", width: 64, height: 64, loading: "lazy" }),
